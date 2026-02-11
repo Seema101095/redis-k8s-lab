@@ -1,0 +1,26 @@
+app:
+  name: python-api
+  image:
+    repository: python-api
+    tag: latest
+    pullPolicy: Never
+  replicas: 2
+  containerPort: 8000
+  servicePort: 80
+
+redis:
+  name: redis
+  image:
+    repository: redis
+    tag: "7"
+  port: 6379
+  password: redis-123
+  storage: 1Gi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: localhost
+  path: /api/?(.*)
+  rewriteTarget: /$1
+
